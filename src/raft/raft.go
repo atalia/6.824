@@ -771,8 +771,7 @@ func findPriorTermFirstLogEntry(entries []LogEntry, idx int) int {
 	}
 
 	if pos < 0 {
-		// TODO snapshot
-		return 0
+		return entries[0].Index
 	}
 
 	// 先前term 的LogEntry
@@ -782,7 +781,7 @@ func findPriorTermFirstLogEntry(entries []LogEntry, idx int) int {
 	}
 	pos = pos + 1
 
-	return pos
+	return entries[pos].Index
 
 }
 
